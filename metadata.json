@@ -1,0 +1,6 @@
+{
+  "name": "Ember & Bun",
+  "description": "Gourmet smash burgers, crispy sides, and handcrafted shakes crafted in Gulberg, Lahore. Customize items, browse the menu, save favorites, and send pickup or delivery orders.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

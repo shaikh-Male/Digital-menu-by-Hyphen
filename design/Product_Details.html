@@ -1,0 +1,307 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Double Smash Burger — Ember &amp; Bun</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="58abe89073f14417===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#980B0B',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#700003',
+        'on-primary-container': '#FFFFFF',
+        'primary-soft': '#FFEDEA',
+        'on-primary-soft': '#700003',
+        'secondary': '#9A443A',
+        'on-secondary': '#FFFFFF',
+        'surface': '#F7F7F7',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F2F0F0',
+        'surface-container': '#ECE9E9',
+        'on-surface': '#1E1B1B',
+        'on-surface-variant': '#6B6363',
+        'outline': '#8E8484',
+        'outline-variant': '#E6E0E0',
+        'pink-backdrop': '#E87878',
+        'pink-tint': '#FDF2F2',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-soft': '#DCFCE7',
+        'on-success-soft': '#166534',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-soft': '#FEE2E2',
+        'on-error-soft': '#991B1B',
+      },
+      borderRadius: {
+        'xs': '6px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Sans"', 'sans-serif'],
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-pink-tint md:bg-pink-backdrop/20 text-on-surface font-body min-h-screen antialiased">
+  <div class="max-w-5xl mx-auto min-h-screen bg-surface md:shadow-xl md:my-6 md:rounded-2xl overflow-hidden flex flex-col">
+
+    <!-- Responsive Split on Desktop, Curved Burgundy Hero on Mobile -->
+    <div class="grid grid-cols-1 md:grid-cols-2 flex-1">
+      <!-- Left / Top Curved Burgundy Arch Hero -->
+      <div class="relative bg-surface md:bg-primary/5 flex flex-col items-center justify-start md:justify-center pb-8 md:p-8">
+        <!-- Burgundy Curved Backdrop -->
+        <div class="w-full h-72 md:h-full bg-primary rounded-b-[45%] md:rounded-2xl relative flex flex-col items-center justify-end md:justify-center pt-16 pb-6 md:pt-8 md:pb-8 px-4">
+          <!-- Top Contextual Header -->
+          <div class="absolute top-5 left-5 right-5 flex items-center justify-between z-20">
+            <a href="../main-menu/MainMenu.html" data-component-id="button-icon-surface" data-component-type="button" data-component-variant="icon" aria-label="Back to menu" class="w-10 h-10 rounded-full bg-surface-container-lowest text-on-surface shadow-sm flex items-center justify-center hover:bg-surface-container-low transition-colors">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chevron_left</span>
+            </a>
+            <button type="button" id="detail-fav-btn" aria-pressed="false" aria-label="Save to favorites" class="w-10 h-10 rounded-full bg-surface-container-lowest text-primary shadow-sm flex items-center justify-center hover:bg-primary-soft transition-colors">
+              <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 0;" aria-hidden="true">favorite</span>
+            </button>
+          </div>
+          <!-- Large Overlapping Reference Burger (safe mobile clearance) -->
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBP45OB5-EQ0q722HGW9lBZB3Y4RQNbYKAzxfJhgwPCc2JzJgn0u6ABANkZX-9olPZ-8jfs7rU9oowTTFghMnKUQvFZ_9OO-NWWpmoaUTMFSNNMP22nXw2TaPerKmGO8eIe2i86Vm3iobqY9S9-nHH8Qon-zXnaIQtU5lsBCK6PfXCUfd0O7nrqBI9Ee60GGLOpAXi-CJslCETeCAK7EL36mFl_90jugObZ-9JXx9uPCl7kba0" alt="Double Smash Burger" class="relative z-10 w-64 sm:w-76 md:w-96 h-auto object-contain -mb-6 md:mb-0 drop-shadow-[0_18px_24px_rgba(30,27,27,0.28)] select-none pointer-events-none" data-stitch-original-src="14ea387c12e542c9===../../images/burger_hero.png">
+        </div>
+      </div>
+
+      <!-- Right / Bottom Product Information -->
+      <main class="px-page-margin pt-4 pb-28 md:pb-8 md:p-8 flex flex-col gap-5">
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <h1 class="font-headline text-headline-lg text-on-surface">Double Smash Burger</h1>
+            <div class="flex items-center gap-2 mt-1">
+              <span class="font-label text-label-md text-on-surface-variant">Burgers</span>
+              <span class="text-on-surface-variant" aria-hidden="true">·</span>
+              <span class="inline-flex items-center gap-1 rounded-full bg-success-soft text-on-success-soft px-2.5 py-0.5 font-label text-label-sm">Available</span>
+            </div>
+          </div>
+          <span id="unit-price" aria-live="polite" class="font-headline text-headline-md text-primary tabular-nums shrink-0">PKR 850</span>
+        </div>
+
+        <!-- Details Panel -->
+        <section id="panel-details" class="flex flex-col gap-5">
+          <p class="font-body text-body-md text-on-surface-variant text-pretty">
+            Two seared chuck beef patties smashed crisp on a flat-top griddle, layered with aged cheddar, caramelized onions, pickles, and smoky house burger sauce on a toasted brioche bun.
+          </p>
+
+          <!-- Ingredients -->
+          <div>
+            <h2 class="font-title text-title-md text-on-surface mb-1">Ingredients</h2>
+            <p class="font-body text-body-md text-on-surface-variant">Halal Beef Patty · Aged Cheddar · Brioche Bun · Iceberg Lettuce · Smoky Sauce</p>
+          </div>
+
+          <!-- Size Options -->
+          <div>
+            <h2 id="size-heading" class="font-title text-title-md text-on-surface mb-2">Choose Size</h2>
+            <div role="radiogroup" aria-labelledby="size-heading" class="grid grid-cols-3 gap-2.5">
+              <button type="button" role="radio" aria-checked="false" data-size="Single" data-price="650" class="size-btn rounded-xl bg-surface-container-lowest border border-outline-variant p-2.5 text-left hover:border-primary transition-colors">
+                <span class="size-name block font-title text-label-lg text-on-surface">Single</span>
+                <span class="size-price block font-label text-label-md text-on-surface-variant tabular-nums">PKR 650</span>
+              </button>
+              <button type="button" role="radio" aria-checked="true" data-size="Double" data-price="850" class="size-btn rounded-xl bg-primary-soft border-2 border-primary p-2.5 text-left">
+                <span class="size-name block font-title text-label-lg text-on-primary-soft">Double</span>
+                <span class="size-price block font-label text-label-md text-on-primary-soft tabular-nums">PKR 850</span>
+              </button>
+              <button type="button" role="radio" aria-checked="false" data-size="Triple" data-price="1100" class="size-btn rounded-xl bg-surface-container-lowest border border-outline-variant p-2.5 text-left hover:border-primary transition-colors">
+                <span class="size-name block font-title text-label-lg text-on-surface">Triple</span>
+                <span class="size-price block font-label text-label-md text-on-surface-variant tabular-nums">PKR 1,100</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Customizations -->
+          <div>
+            <h2 class="font-title text-title-md text-on-surface mb-2">Customize</h2>
+            <div class="rounded-xl bg-surface-container-lowest border border-outline-variant/40 divide-y divide-outline-variant/40">
+              <label class="flex items-center justify-between p-3 cursor-pointer">
+                <span class="flex items-center gap-2.5 font-body text-body-md text-on-surface">
+                  <input type="checkbox" data-extra="120" class="extra-chk rounded text-primary focus:ring-primary border-outline">
+                  Extra Aged Cheddar
+                </span>
+                <span class="font-label text-label-md text-on-surface-variant tabular-nums">+PKR 120</span>
+              </label>
+              <label class="flex items-center justify-between p-3 cursor-pointer">
+                <span class="flex items-center gap-2.5 font-body text-body-md text-on-surface">
+                  <input type="checkbox" data-extra="80" class="extra-chk rounded text-primary focus:ring-primary border-outline">
+                  Crispy Jalapenos
+                </span>
+                <span class="font-label text-label-md text-on-surface-variant tabular-nums">+PKR 80</span>
+              </label>
+              <label class="flex items-center justify-between p-3 cursor-pointer">
+                <span class="flex items-center gap-2.5 font-body text-body-md text-on-surface">
+                  <input type="checkbox" data-extra="0" class="extra-chk rounded text-primary focus:ring-primary border-outline">
+                  No Pickles
+                </span>
+              </label>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Sticky Bottom Action Bar -->
+    <footer class="fixed md:static bottom-0 left-0 right-0 bg-surface-container-lowest border-t border-outline-variant/60 px-page-margin pt-3.5 pb-[max(0.875rem,env(safe-area-inset-bottom))] flex items-center justify-between gap-4 z-30">
+      <div class="inline-flex items-center gap-3 rounded-full bg-surface px-2 py-1.5 border border-outline-variant/60">
+        <button type="button" id="qty-minus" aria-label="Decrease quantity" class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center hover:bg-primary-container transition-colors">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">remove</span>
+        </button>
+        <span id="qty-val" aria-live="polite" class="font-title text-title-md text-on-surface w-5 text-center tabular-nums">1</span>
+        <button type="button" id="qty-plus" aria-label="Increase quantity" class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center hover:bg-primary-container transition-colors">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+        </button>
+      </div>
+
+      <a href="../selected-items/SelectedItems.html" id="add-order-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-primary text-on-primary px-6 py-3.5 font-label text-label-lg shadow-md hover:bg-primary-container transition-colors">
+        <span data-design-text-token="label-lg" aria-live="polite">Add to Order · <span id="total-price" class="tabular-nums">PKR 850</span></span>
+      </a>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const addOrderBtn = document.getElementById('add-order-btn');
+
+      let selectedSize = 'Double';
+      let basePrice = 850;
+      let extraPrice = 0;
+      let qty = 1;
+
+      function updatePrices() {
+        const unit = basePrice + extraPrice;
+        const total = unit * qty;
+        document.getElementById('unit-price').textContent = 'PKR ' + unit.toLocaleString();
+        document.getElementById('total-price').textContent = 'PKR ' + total.toLocaleString();
+
+        const checkedExtras = Array.from(document.querySelectorAll('.extra-chk:checked'))
+          .map((chk) => chk.closest('label')?.innerText.replace(/\+PKR.*/g, '').trim())
+          .filter(Boolean);
+        const params = new URLSearchParams({
+          item: 'double-smash-burger',
+          size: selectedSize,
+          qty: String(qty),
+          extras: checkedExtras.join(','),
+          total: String(total),
+        });
+        addOrderBtn.href = '../selected-items/SelectedItems.html?' + params.toString();
+      }
+
+      document.querySelectorAll('.size-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.size-btn').forEach(b => {
+            b.setAttribute('aria-checked', 'false');
+            b.classList.remove('bg-primary-soft', 'border-2', 'border-primary');
+            b.classList.add('bg-surface-container-lowest', 'border', 'border-outline-variant');
+            b.querySelector('.size-name')?.classList.remove('text-on-primary-soft');
+            b.querySelector('.size-name')?.classList.add('text-on-surface');
+            b.querySelector('.size-price')?.classList.remove('text-on-primary-soft');
+            b.querySelector('.size-price')?.classList.add('text-on-surface-variant');
+          });
+          btn.setAttribute('aria-checked', 'true');
+          btn.classList.add('bg-primary-soft', 'border-2', 'border-primary');
+          btn.classList.remove('bg-surface-container-lowest', 'border', 'border-outline-variant');
+          btn.querySelector('.size-name')?.classList.add('text-on-primary-soft');
+          btn.querySelector('.size-name')?.classList.remove('text-on-surface');
+          btn.querySelector('.size-price')?.classList.add('text-on-primary-soft');
+          btn.querySelector('.size-price')?.classList.remove('text-on-surface-variant');
+          basePrice = Number(btn.getAttribute('data-price'));
+          selectedSize = btn.getAttribute('data-size') || 'Double';
+          updatePrices();
+        });
+      });
+
+      document.querySelectorAll('.extra-chk').forEach(chk => {
+        chk.addEventListener('change', () => {
+          extraPrice = 0;
+          document.querySelectorAll('.extra-chk:checked').forEach(c => {
+            extraPrice += Number(c.getAttribute('data-extra'));
+          });
+          updatePrices();
+        });
+      });
+
+      document.getElementById('qty-minus').addEventListener('click', () => {
+        if (qty > 1) { qty -= 1; document.getElementById('qty-val').textContent = String(qty); updatePrices(); }
+      });
+      document.getElementById('qty-plus').addEventListener('click', () => {
+        qty += 1; document.getElementById('qty-val').textContent = String(qty); updatePrices();
+      });
+
+      const favBtn = document.getElementById('detail-fav-btn');
+      favBtn.addEventListener('click', () => {
+        const icon = favBtn.querySelector('.material-symbols-outlined');
+        const nextPressed = favBtn.getAttribute('aria-pressed') !== 'true';
+        favBtn.setAttribute('aria-pressed', String(nextPressed));
+        favBtn.setAttribute('aria-label', nextPressed ? 'Remove from favorites' : 'Save to favorites');
+        icon.style.fontVariationSettings = nextPressed ? "'FILL' 1" : "'FILL' 0";
+      });
+
+      updatePrices();
+    })();
+  </script>
+
+
+</body></html>
